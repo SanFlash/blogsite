@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANIFESTO // THE PRISM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+    <div class="prism-orbit"></div>
+
+    <nav>
+        <div class="nav-glass">
+            <a href="index.html" class="brand">THE<span>PRISM</span></a>
+            <div class="nav-links">
+                <a href="index.html">Archive</a>
+                <a href="mission.html" class="active">Manifesto</a>
+                <a href="profile.html">Dashboard</a>
+            </div>
+            <div id="authContainer"></div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 15rem; max-width: 900px;">
+        <header class="reveal">
+            <span class="tag">THE_OBJECTIVE</span>
+            <h1 style="font-family:var(--font-head); font-size: 5rem; line-height: 0.9; margin: 40px 0;">RADICAL <br>
+                <span class="gradient-text">CHROMATIC</span> <br> TRUTH.</h1>
+        </header>
+
+        <section class="reveal" style="margin-top: 80px; font-size: 1.25rem; line-height: 2; color: var(--clr-muted);">
+            <p style="margin-bottom: 40px;">The Prism is not just an archive. It is a high-frequency filter for the
+                digital age. We believe that information should be as vivid as the reality it attempts to document.</p>
+
+            <h2 style="font-family:var(--font-head); color: white; margin: 60px 0 30px;">THE PROTOCOLS</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 80px;">
+                <div>
+                    <h3
+                        style="font-family:var(--font-head); font-size: 1rem; color: var(--clr-primary); margin-bottom: 20px;">
+                        01. VIVIDITY</h3>
+                    <p style="font-size: 1rem;">Neutrality is a byproduct of fear. We embrace the saturation of data and
+                        the vibrancy of perspective.</p>
+                </div>
+                <div>
+                    <h3
+                        style="font-family:var(--font-head); font-size: 1rem; color: var(--clr-secondary); margin-bottom: 20px;">
+                        02. SYNTHESIS</h3>
+                    <p style="font-size: 1rem;">Binary logic is insufficient. We look for the spectral overlap between
+                        biological intuition and silicon precision.</p>
+                </div>
+            </div>
+
+            <div
+                style="padding: 60px; background: var(--clr-surface); border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--clr-primary);">
+                <h3 style="font-family:var(--font-head); font-size: 2rem; margin-bottom: 20px;">JOIN_THE_PRISM</h3>
+                <p style="margin-bottom: 40px;">Authenticated Operators have the power to influence the collective
+                    spectrum.</p>
+                <button class="btn" onclick="Auth.showModal('signup')">INITIALIZE_OPERATOR</button>
+            </div>
+        </section>
+    </main>
+
+    <footer style="margin-top: 100px;">
+        <div class="container" style="text-align: center;">
+            <a href="index.html" class="brand">THE<span>PRISM</span></a>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        gsap.to('.reveal', { opacity: 1, y: 0, duration: 1, stagger: 0.2 });
+    </script>
+</body>
+
+</html>

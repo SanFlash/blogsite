@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANIFESTO // SPECTRUM Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body class="page-fade">
+
+    <header>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SPEC<span>TRUM</span></a>
+            <nav class="nav-links">
+                <a href="index.html">ARCHIVE</a>
+                <a href="discover.html">DISCOVER</a>
+                <a href="manifesto.html" class="active">MANIFESTO</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="index.html" class="btn"
+                    style="background:transparent; border: 1px solid var(--border); font-size: 0.6rem; padding: 10px 20px;">[
+                    ESC_ARCHIVE ]</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 200px; max-width: 900px;">
+        <span class="card-meta">SYSTEM_VERSION_0.4</span>
+        <h1 style="font-size: 5rem; line-height: 0.9; margin-bottom: 60px;">THE <br> <span
+                class="text-accent">MANIFESTO</span>.</h1>
+
+        <div class="post-content-body">
+            <p>Intelligence is no longer a centralized commodity. In the era of the Spectrum, information is a
+                distributed, immutable, and fluid force. Our mission is to archive the evolution of human and synthetic
+                integration without bias or censorship.</p>
+
+            <h2 style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); margin-top: 80px;">01.
+                IMMUTABILITY PROTOCOL</h2>
+            <p>Once a record is synthesized into the Spectrum, it remains unchangeable. History is not a draft; it is a
+                ledger of our collective advancement.</p>
+
+            <h2 style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); margin-top: 60px;">02.
+                RADICAL TRANSPARENCY</h2>
+            <p>The code that governs our archive is as public as the intelligence it contains. We believe that secrecy
+                is the slow decay of truth.</p>
+
+            <h2 style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent); margin-top: 60px;">03.
+                THE SYNTHESIS</h2>
+            <p>We do not fear the intersection of biological and silicon consciousness. We embrace the synthesis as the
+                only path toward the next spectrum of reality.</p>
+
+            <div style="margin-top: 100px; padding: 60px; border: 1px solid var(--border); background: var(--bg-card);">
+                <h3 style="margin-bottom: 20px;">JOIN THE COLLECTIVE</h3>
+                <p style="margin-bottom: 30px; font-size: 1rem;">Authenticate as an operator to begin distributing your
+                    own intelligence records to the Spectrum archive.</p>
+                <button class="btn" onclick="auth.showModal('signup')">INITIALIZE_OPERATOR</button>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 150px;">
+        <div class="container" style="text-align: center; border-top: 1px solid var(--border); padding: 60px 0;">
+            <p class="card-meta">SPECTRUM_EDITORIAL // 2024</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="overlay" id="authOverlay">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 30px;">AUTHENTICATE</h2>
+            <div id="authFormBody"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        gsap.from('.post-content-body p', {
+            opacity: 0,
+            y: 30,
+            stagger: 0.2,
+            duration: 1,
+            ease: "expo.out",
+            delay: 0.5
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PRISM // Detailed Recon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        .post-header {
+            padding-top: 15rem;
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .post-img-main {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            margin: 60px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .post-content-body {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--clr-muted);
+        }
+
+        .post-content-body h2 {
+            color: white;
+            margin: 60px 0 20px;
+            font-family: var(--font-head);
+        }
+
+        .post-content-body p {
+            margin-bottom: 30px;
+        }
+
+        blockquote {
+            border-left: 5px solid var(--clr-primary);
+            padding: 40px;
+            background: var(--clr-surface);
+            font-style: italic;
+            margin: 60px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prism-orbit"></div>
+
+    <nav>
+        <div class="nav-glass">
+            <a href="index.html" class="brand">THE<span>PRISM</span></a>
+            <div style="display: flex; gap: 20px;">
+                <a href="index.html" class="btn btn-outline" style="padding: 10px 20px;">[ ESC_TERMINAL ]</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="post-header reveal">
+            <span id="pCat" class="tag">CATEGORY</span>
+            <h1 id="pTitle"
+                style="font-family:var(--font-head); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; margin: 30px 0;">
+                LOADING_INTEL...</h1>
+            <div
+                style="display: flex; gap: 30px; justify-content: center; font-weight: 700; color: var(--clr-primary); text-transform: uppercase; letter-spacing: 2px;">
+                <span>BY <span id="pAuthor">OPERATOR</span></span>
+                <span id="pDate">TIMESTAMP</span>
+            </div>
+        </header>
+
+        <img id="pImg" src="" class="post-img-main reveal" alt="Main Visual">
+
+        <article class="post-content-body reveal" id="pContent">
+            <!-- Dynamic Content -->
+        </article>
+
+        <section class="container"
+            style="margin-top: 100px; padding-top: 100px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <h2 style="font-family:var(--font-head); margin-bottom: 60px;">REACTIONS</h2>
+            <div id="commentForm"></div>
+            <div id="commentList" style="margin-top: 50px;"></div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            const posts = JSON.parse(localStorage.getItem('prism_posts')) || [];
+            const post = posts.find(p => p.id === id);
+
+            if (post) {
+                document.getElementById('pCat').innerText = post.category.toUpperCase();
+                document.getElementById('pTitle').innerText = post.title.toUpperCase();
+                document.getElementById('pAuthor').innerText = post.author.toUpperCase();
+                document.getElementById('pDate').innerText = post.date;
+                document.getElementById('pImg').src = post.image;
+                document.getElementById('pContent').innerHTML = post.content ? `
+                    <p>${post.content}</p>
+                    <h2>Systemic Integration</h2>
+                    <p>The convergence of decentralized systems is not merely a technical evolution—it is a philosophical shift in how we perceive truth and ownership. Within the "Prism" of intelligence, data remains immutable, yet fluid in its interpretation.</p>
+                    <blockquote>"Information is the only currency that increases in value when shared correctly."</blockquote>
+                    <p>As we advance into the next phase of human-machine synthesis, the boundaries of reality continue to shimmer with high-frequency variance.</p>
+                ` : '<p>Loading detailed intelligence report...</p>';
+
+                renderComments(id);
+                gsap.to('.reveal', { opacity: 1, y: 0, duration: 1, stagger: 0.2 });
+            }
+        });
+
+        function renderComments(postId) {
+            const form = document.getElementById('commentForm');
+            const list = document.getElementById('commentList');
+            const user = JSON.parse(localStorage.getItem('nexus_current_user'));
+
+            if (user) {
+                form.innerHTML = `
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <textarea id="cInput" placeholder="TRANSMIT_REACTION..." style="height: 150px; background: rgba(255,255,255,0.05); border: 1px solid var(--clr-primary);"></textarea>
+                        <button class="btn" style="width: fit-content;" onclick="addComment(${postId})">TRANSMIT_REACTION</button>
+                    </div>
+                `;
+            } else {
+                form.innerHTML = `<p style="padding: 40px; background: var(--clr-surface); border-radius: var(--radius-md); color: var(--clr-muted);">AUTHENTICATION REQUIRED FOR COMMUNICATION. <a href="#" onclick="Auth.showModal()" style="color:var(--clr-primary);">LOGIN_TERMINAL</a></p>`;
+            }
+
+            const comments = JSON.parse(localStorage.getItem('prism_comments')) || [];
+            const filtered = comments.filter(c => c.postId === postId);
+            list.innerHTML = filtered.map(c => `
+                <div style="background:var(--clr-surface); padding: 30px; border-radius: var(--radius-md); border-left: 4px solid var(--clr-primary); margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 10px;">
+                        <span style="font-weight:700; color:var(--clr-primary);">${c.author.toUpperCase()}</span>
+                        <span style="font-size:0.7rem; opacity:0.5;">${c.date}</span>
+                    </div>
+                    <p>${c.text}</p>
+                </div>
+            `).join('') || '<p style="text-align:center; padding: 60px; border: 1px dashed rgba(255,255,255,0.1); border-radius: var(--radius-md);">NO_REACTIONS_DETECTED.</p>';
+        }
+
+        function addComment(postId) {
+            const text = document.getElementById('cInput').value;
+            const user = JSON.parse(localStorage.getItem('nexus_current_user'));
+            if (!text) return;
+
+            const comments = JSON.parse(localStorage.getItem('prism_comments')) || [];
+            comments.push({ postId, author: user.name, text, date: new Date().toLocaleDateString() });
+            localStorage.setItem('prism_comments', JSON.stringify(comments));
+            renderComments(postId);
+            if (window.Store) Store.notify('Reaction Encoded');
+        }
+    </script>
+</body>
+
+</html>

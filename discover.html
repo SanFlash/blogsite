@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISCOVER // SPECTRUM Intel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body class="page-fade">
+
+    <header>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SPEC<span>TRUM</span></a>
+            <nav class="nav-links">
+                <a href="index.html">ARCHIVE</a>
+                <a href="discover.html" class="active">DISCOVER</a>
+                <a href="manifesto.html">MANIFESTO</a>
+            </nav>
+            <div class="nav-actions">
+                <div id="authTriggerContainer"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 180px;">
+        <h1 class="hero-title" style="font-size: 4rem;">DISCOVER <br> <span class="text-accent">TRENDING_INTEL</span>.
+        </h1>
+        <p class="hero-p">High-frequency intelligence reports with the highest collective engagement.</p>
+
+        <div class="grid" id="trendingGrid"
+            style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 80px;">
+            <!-- TRENDING POSTS -->
+        </div>
+
+        <section style="margin-top: 150px;">
+            <div class="section-header">
+                <h2>OPERATOR_SPOTLIGHT</h2>
+            </div>
+            <div id="operatorGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                <!-- OPERATORS -->
+                <div class="reaction-item" style="text-align: center;">
+                    <span class="card-meta">AXEL RED</span>
+                    <p style="font-size: 0.8rem; color: var(--text-dim);">Archive Architect</p>
+                </div>
+                <div class="reaction-item" style="text-align: center;">
+                    <span class="card-meta">LUNA V</span>
+                    <p style="font-size: 0.8rem; color: var(--text-dim);">Biological Analyst</p>
+                </div>
+                <div class="reaction-item" style="text-align: center;">
+                    <span class="card-meta">NOVA ARCH</span>
+                    <p style="font-size: 0.8rem; color: var(--text-dim);">Bio-Key Researcher</p>
+                </div>
+                <div class="reaction-item" style="text-align: center;">
+                    <span class="card-meta">SOLARIS</span>
+                    <p style="font-size: 0.8rem; color: var(--text-dim);">Behavioral Ethics</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="margin-top: 150px;">
+        <div class="container" style="text-align: center; border-top: 1px solid var(--border); padding: 60px 0;">
+            <p class="card-meta">SPECTRUM_EDITORIAL // 2024</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const posts = JSON.parse(localStorage.getItem('nexus_posts')) || [];
+            const trending = [...posts].sort((a, b) => b.views - a.views).slice(0, 4);
+            const grid = document.getElementById('trendingGrid');
+
+            grid.innerHTML = trending.map((post, index) => `
+                <div class="post-card" style="grid-column: span 1; display: flex; gap: 30px; align-items: start; background: var(--bg-card); padding: 30px; border: 1px solid var(--border);">
+                    <div style="font-family: var(--font-mono); font-size: 3rem; color: var(--accent); opacity: 0.2;">0${index + 1}</div>
+                    <div>
+                        <span class="card-meta">${post.category} // ${post.views} VIEWS</span>
+                        <h3 style="font-size: 1.5rem; margin-top: 10px;"><a href="post.html?id=${post.id}" style="text-decoration:none; color:white;">${post.title}</a></h3>
+                        <p style="color:var(--text-dim); font-size: 0.9rem; margin-top: 15px;">${post.excerpt}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            gsap.from('.post-card', {
+                opacity: 0,
+                x: -50,
+                stagger: 0.2,
+                duration: 1,
+                ease: "expo.out"
+            });
+        });
+    </script>
+</body>
+
+</html>

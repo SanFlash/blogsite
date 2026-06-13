@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERATOR TERMINAL // THE PRISM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        .terminal-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            padding-top: 15rem;
+        }
+
+        .sys-card {
+            background: var(--clr-surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+        }
+
+        .p-form {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 60px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-primary);
+        }
+
+        .stat-glow {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            color: var(--clr-primary);
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prism-orbit-2"></div>
+
+    <nav>
+        <div class="nav-glass">
+            <a href="index.html" class="brand">THE<span>PRISM</span></a>
+            <div style="display: flex; gap: 20px;">
+                <button onclick="Store.logout()" class="btn btn-outline" style="padding: 10px 20px;">[ TERMINATE_SESSION
+                    ]</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="terminal-grid">
+            <aside class="reveal">
+                <div class="sys-card">
+                    <span class="tag">OPERATOR_PROFILE</span>
+                    <h2 id="userName" style="font-family:var(--font-head); margin: 20px 0;">LOADING...</h2>
+                    <p style="color:var(--clr-muted); font-size: 0.9rem;">Status: <span
+                            style="color:var(--clr-secondary);">ACTIVE_SIGNAL</span></p>
+                </div>
+
+                <div class="sys-card">
+                    <span class="tag">SYSTEM_METRICS</span>
+                    <div style="margin-top:20px;">
+                        <p style="font-size:0.8rem; text-transform:uppercase; margin-bottom:5px;">Archived_Intel</p>
+                        <div class="stat-glow" id="postCount">0</div>
+                    </div>
+                </div>
+
+                <div id="userPosts" style="margin-top: 40px;">
+                    <!-- Managed Posts -->
+                </div>
+            </aside>
+
+            <section class="reveal">
+                <div class="p-form">
+                    <h2
+                        style="font-family:var(--font-head); font-size: 2.5rem; margin-bottom: 40px; background:var(--grad-prism); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                        INITIALIZE_SYNTHESIS</h2>
+                    <form id="publishForm">
+                        <label class="tag">Intel_Subject</label>
+                        <input type="text" id="pTitle" placeholder="Enter signal title..." required>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
+                            <div>
+                                <label class="tag">Sector</label>
+                                <select id="pCat">
+                                    <option value="Tech">Tech</option>
+                                    <option value="Bio">Bio</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Ethics">Ethics</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="tag">Visual_Hash</label>
+                                <input type="text" id="pImg" placeholder="Unsplash URL...">
+                            </div>
+                        </div>
+
+                        <label class="tag">Signal_Excerpt</label>
+                        <textarea id="pExcerpt" style="height: 100px;" required></textarea>
+
+                        <label class="tag">Full_Recon_Data</label>
+                        <textarea id="pContent" style="height: 300px;" required></textarea>
+
+                        <button type="submit" class="btn"
+                            style="width: 100%; height: 70px; font-size: 1.2rem;">PUBLISH_TO_PRISM</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('nexus_current_user'));
+            if (!user) { window.location.href = 'index.html'; return; }
+
+            document.getElementById('userName').innerText = user.name.toUpperCase();
+            renderUserPosts();
+
+            document.getElementById('publishForm').onsubmit = (e) => {
+                e.preventDefault();
+                const posts = JSON.parse(localStorage.getItem('prism_posts')) || [];
+                const newPost = {
+                    id: Date.now(),
+                    title: document.getElementById('pTitle').value,
+                    category: document.getElementById('pCat').value,
+                    excerpt: document.getElementById('pExcerpt').value,
+                    content: document.getElementById('pContent').value,
+                    image: document.getElementById('pImg').value || "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000",
+                    author: user.name,
+                    authorEmail: user.email,
+                    date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                };
+
+                posts.unshift(newPost);
+                localStorage.setItem('prism_posts', JSON.stringify(posts));
+                if (window.Store) Store.notify('Synthesis Complete');
+                setTimeout(() => location.reload(), 1000);
+            };
+        });
+
+        function renderUserPosts() {
+            const container = document.getElementById('userPosts');
+            const user = JSON.parse(localStorage.getItem('nexus_current_user'));
+            const posts = JSON.parse(localStorage.getItem('prism_posts')) || [];
+
+            const myPosts = posts.filter(p => p.authorEmail === user.email || p.author === user.name);
+            document.getElementById('postCount').innerText = myPosts.length;
+
+            if (myPosts.length === 0) {
+                container.innerHTML = `<p style="color:var(--clr-muted); text-align:center; padding: 40px; background:var(--clr-surface); border-radius:var(--radius-md);">NO_ACTIVE_MANAGEMENT.</p>`;
+                return;
+            }
+
+            container.innerHTML = `<h3 style="font-family:var(--font-head); font-size: 1rem; margin-bottom: 20px;">MANAGED_SIGNALS</h3>` +
+                myPosts.map(p => `
+                <div style="background:var(--clr-surface); padding: 20px; border-radius: var(--radius-md); margin-bottom: 15px; display:flex; justify-content:space-between; align-items:center; border: 1px solid rgba(255,255,255,0.05);">
+                    <div style="font-weight:700; font-size: 0.8rem;">${p.title.toUpperCase()}</div>
+                    <button onclick="deletePost(${p.id})" style="background:none; border:none; color:var(--clr-primary); cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function deletePost(id) {
+            if (confirm("PURGE SIGNAL DATA?")) {
+                let posts = JSON.parse(localStorage.getItem('prism_posts')) || [];
+                posts = posts.filter(p => p.id !== id);
+                localStorage.setItem('prism_posts', JSON.stringify(posts));
+                renderUserPosts();
+                if (window.Store) Store.notify('Signal Purged');
+            }
+        }
+    </script>
+</body>
+
+</html>
